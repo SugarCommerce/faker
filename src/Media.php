@@ -18,8 +18,6 @@ use SugarCommerce\Pdf\Models\Font;
 use SugarCommerce\Storage\Files\ZipStream;
 
 /**
- * Class Media
- *
  * A seed that uploads text files named .wav, .pdf and .png gives a local
  * site a broken player or a blank frame for every file a buyer or a
  * seller opens — the one part of the product a demo most needs to show.
