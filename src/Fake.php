@@ -27,6 +27,7 @@ class Fake {
 	 * Generate a random first name
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function first_name(): string {
 		return self::random_element( Data::FIRST_NAMES );
@@ -36,6 +37,7 @@ class Fake {
 	 * Generate a random last name
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function last_name(): string {
 		return self::random_element( Data::LAST_NAMES );
@@ -45,6 +47,7 @@ class Fake {
 	 * Generate a random full name
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function name(): string {
 		return self::first_name() . ' ' . self::last_name();
@@ -59,6 +62,7 @@ class Fake {
 	 * @param string|null $last_name  Last name to use.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function email( ?string $first_name = null, ?string $last_name = null ): string {
 		// A supplied name is reduced to what a local part may hold. "Mary
@@ -83,6 +87,7 @@ class Fake {
 	 * Generate a random phone number
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function phone(): string {
 		return sprintf(
@@ -102,6 +107,7 @@ class Fake {
 	 * Generate a random company name
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function company(): string {
 		$name     = self::random_element( Data::LAST_NAMES );
@@ -121,6 +127,7 @@ class Fake {
 	 * @param int $max Maximum value in cents (default 500000 = $5,000.00).
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function price( int $min = 100, int $max = 500000 ): int {
 		return self::number( $min, $max );
@@ -130,6 +137,7 @@ class Fake {
 	 * Generate a random SKU
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function sku(): string {
 		$prefix = self::random_element( Data::SKU_PREFIXES );
@@ -141,6 +149,7 @@ class Fake {
 	 * Generate a random product name
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function product_name(): string {
 		$adjective = self::random_element( Data::PRODUCT_ADJECTIVES );
@@ -157,6 +166,7 @@ class Fake {
 	 * Generate a random country code (lowercase ISO 3166-1 alpha-2)
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function country(): string {
 		return self::random_element( Data::COUNTRY_CODES );
@@ -174,6 +184,7 @@ class Fake {
 	 * @param string $format Date format (default 'Y-m-d H:i:s').
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function date_between( string $start = '-2 years', string $end = 'now', string $format = 'Y-m-d H:i:s' ): string {
 		$start_ts = strtotime( $start );
@@ -201,6 +212,7 @@ class Fake {
 	 * @param string $format   Date format (default 'Y-m-d H:i:s').
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function past_date( int $max_days = 730, string $format = 'Y-m-d H:i:s' ): string {
 		$days_ago = rand( 1, $max_days );
@@ -218,6 +230,7 @@ class Fake {
 	 * @param int $word_count Approximate number of words (default 6-12 random).
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function sentence( int $word_count = 0 ): string {
 		if ( $word_count <= 0 ) {
@@ -243,6 +256,7 @@ class Fake {
 	 * @param int $sentence_count Number of sentences (default 3-6 random).
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function paragraph( int $sentence_count = 0 ): string {
 		if ( $sentence_count <= 0 ) {
@@ -267,6 +281,7 @@ class Fake {
 	 * @param string $role Optional role to filter by.
 	 *
 	 * @return int|null User ID or null if none found.
+	 * @since 1.0.0
 	 */
 	public static function user_id( string $role = '' ): ?int {
 		$args = [
@@ -294,6 +309,7 @@ class Fake {
 	 * @param string $post_status Post status (default 'publish').
 	 *
 	 * @return int|null Post ID or null if none found.
+	 * @since 1.0.0
 	 */
 	public static function post_id( string $post_type = 'post', string $post_status = 'publish' ): ?int {
 		$posts = get_posts( [
@@ -316,6 +332,7 @@ class Fake {
 	 * @param string $mime_type Optional MIME type filter (e.g., 'image/jpeg', 'image').
 	 *
 	 * @return int|null Attachment ID or null if none found.
+	 * @since 1.0.0
 	 */
 	public static function attachment_id( string $mime_type = '' ): ?int {
 		$args = [
@@ -344,6 +361,7 @@ class Fake {
 	 * @param string $taxonomy Taxonomy name (default 'category').
 	 *
 	 * @return int|null Term ID or null if none found.
+	 * @since 1.0.0
 	 */
 	public static function term_id( string $taxonomy = 'category' ): ?int {
 		$terms = get_terms( [
@@ -392,6 +410,7 @@ class Fake {
 	 * @param array $items Source array.
 	 *
 	 * @return mixed Random element, or null if there is nothing to pick from.
+	 * @since 1.0.0
 	 */
 	public static function random_element( array $items ): mixed {
 		if ( [] === $items ) {
@@ -411,6 +430,7 @@ class Fake {
 	 * @param array $weighted Associative array of value => weight (e.g., ['active' => 60, 'pending' => 20]).
 	 *
 	 * @return mixed Random weighted element.
+	 * @since 1.0.0
 	 */
 	public static function weighted( array $weighted ): mixed {
 		$positive = array_filter( $weighted, static fn( $weight ): bool => is_numeric( $weight ) && $weight > 0 );
@@ -446,6 +466,7 @@ class Fake {
 	 * @param int      $count     Number of items to generate.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public static function many( callable $generator, int $count ): array {
 		$items = [];
@@ -463,6 +484,7 @@ class Fake {
 	 * @param int $max Maximum value.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	public static function number( int $min = 0, int $max = 100 ): int {
 		// Reversed bounds are a ValueError in mt_rand(), and rand() reads
@@ -476,6 +498,7 @@ class Fake {
 	 * @param int $chance_of_true Percentage chance of returning true (default 50).
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function boolean( int $chance_of_true = 50 ): bool {
 		return rand( 1, 100 ) <= $chance_of_true;
@@ -486,6 +509,7 @@ class Fake {
 	 * @param string $name The name.
 	 *
 	 * @return string Lower-case letters and digits only; may be empty.
+	 * @since 1.0.0
 	 */
 	private static function local_part( string $name ): string {
 		return (string) preg_replace( '/[^a-z0-9]/', '', strtolower( $name ) );

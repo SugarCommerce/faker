@@ -305,6 +305,7 @@ final class Media {
 	 * @param string $filename File name.
 	 *
 	 * @return float Hertz, a note between A3 and G#4.
+	 * @since 1.0.0
 	 */
 	private static function pitch( string $filename ): float {
 		return 220.0 * ( 2 ** ( ( hexdec( substr( hash( 'sha256', $filename ), 0, 2 ) ) % 12 ) / 12 ) );
@@ -316,6 +317,7 @@ final class Media {
 	 * @param string $title Title.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private static function paragraphs( string $title ): array {
 		return str_contains( strtolower( $title ), 'licence' )
@@ -336,6 +338,7 @@ final class Media {
 	 * @param string $title The archive's title, and the folder inside it.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function members( string $title ): array {
 		$members = array();
@@ -357,6 +360,7 @@ final class Media {
 	 * @param float $l Lightness, 0–1.
 	 *
 	 * @return array{0: int<0, 255>, 1: int<0, 255>, 2: int<0, 255>}
+	 * @since 1.0.0
 	 */
 	private static function rgb( float $h, float $s, float $l ): array {
 		$h -= floor( $h );

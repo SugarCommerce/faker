@@ -14,6 +14,8 @@ namespace SugarCommerce\Faker;
 
 /**
  * Static data arrays used by the Fake generator
+ *
+ * @since 1.0.0
  */
 class Data {
 
