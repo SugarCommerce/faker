@@ -134,7 +134,7 @@ PDFs are written by sugarcommerce/pdf and ZIPs by sugarcommerce/storage's
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later, for the ids from the site
+* WordPress 7.2 or later, for the ids from the site
 * GD, for PNGs
 
 ## License
