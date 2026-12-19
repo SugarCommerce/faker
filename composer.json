@@ -1,6 +1,6 @@
 {
     "name": "sugarcommerce/faker",
-    "description": "Fake data for seeding a WordPress shop while you build it: names, emails, prices in minor units, weighted statuses and believable dates, real ids from the site, and real demo media made in code -- a WAV, a PNG, a PDF, a ZIP -- the same bytes every run.",
+    "description": "Fake shop data for building and testing WordPress plugins.",
     "homepage": "https://github.com/SugarCommerce/faker",
     "type": "library",
     "license": "GPL-2.0-or-later",
